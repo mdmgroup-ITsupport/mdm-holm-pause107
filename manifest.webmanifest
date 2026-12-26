@@ -6,8 +6,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f3f9fe",
- "theme_color": "#1f4380",
+ "background_color": "#eef6fd",
+ "theme_color": "#0d1e3a",
  "icons": [
   {
    "src": "holm-logo-192.png",
