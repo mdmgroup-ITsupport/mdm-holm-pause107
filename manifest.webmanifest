@@ -6,23 +6,23 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#eff8fe",
- "theme_color": "#002562",
+ "background_color": "#f2f8fc",
+ "theme_color": "#1c3a63",
  "icons": [
   {
-   "src": "holm-office-192.png",
+   "src": "holm-pm-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "holm-office-512.png",
+   "src": "holm-pm-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "holm-office-mask.png",
+   "src": "holm-pm-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
