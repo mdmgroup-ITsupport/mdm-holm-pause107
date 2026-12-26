@@ -248,7 +248,11 @@ ${me.role === 'admin' ? '<div><button class="p" id="umng">จัดการบ�
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; showInst(true); });
   addEventListener('appinstalled', () => { inst = null; });
   btns.forEach(b => b && b.addEventListener('click', async () => {
-    if (inst) { const e = inst; inst = null; e.prompt(); await e.userChoice.catch(() => {}); return; }
+    // เรียกหน้าต่างติดตั้งของเบราว์เซอร์ทันที; กดยกเลิก = จบ, เรียกไม่ได้ = บอกวิธีแทน
+    if (!alone) {
+      if (inst) { const e = inst; inst = null; try { await e.prompt(); await e.userChoice; return; } catch { } }
+      else if (navigator.install) { try { await navigator.install(); return; } catch (x) { if (x?.name === 'AbortError') return; } }
+    }
     const d = $('#dlg'); d.className = 'n';
     if (alone) d.innerHTML = '<div class="dh"><h2 class="sp">เครื่องนี้ติดตั้งแอพแล้ว</h2><button class="s" data-close>ปิด</button></div><div class="db"><p style="margin:0">ถ้าไอคอนบนจอยังเป็นรูปเก่า ให้ลบแล้วติดตั้งใหม่ ข้อมูลไม่หาย</p><p style="margin:0"><b>1.</b> คอม: กดจุดสามจุดมุมขวาบนของหน้าต่างนี้ แล้วเลือก "ถอนการติดตั้ง"<br>มือถือ: กดค้างที่ไอคอนแล้วลบ</p><p style="margin:0"><b>2.</b> เปิดเว็บนี้ใน Chrome, Edge หรือ Safari<br><b style="overflow-wrap:anywhere">' + location.origin + location.pathname + '</b></p><p style="margin:0"><b>3.</b> กดปุ่ม "ดาวน์โหลดแอพ" อีกครั้ง</p></div>';
     else d.innerHTML = '<div class="dh"><h2 class="sp">ติดตั้งแอพไว้หน้าจอ</h2><button class="s" data-close>ปิด</button></div><div class="db"><p style="margin:0"><b>Chrome:</b> กดจุดสามจุดมุมขวาบน เลือก "แคสต์ บันทึก และแชร์" แล้วเลือก "ติดตั้งหน้าเว็บเป็นแอป"</p><p style="margin:0"><b>Edge:</b> กดจุดสามจุดมุมขวาบน เลือก "แอป" แล้วเลือก "ติดตั้งไซต์นี้เป็นแอป"</p><p style="margin:0"><b>iPhone:</b> เปิดด้วย Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p><p class="mut sm" style="margin:0">ถ้าเคยติดตั้งแล้ว ให้เปิดจากไอคอน MDM HOLM บนเครื่องได้เลย</p></div>';
